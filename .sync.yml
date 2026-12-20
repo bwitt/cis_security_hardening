@@ -2,3 +2,6 @@
 .github/workflows/ci.yml:
   with:
     additional_packages: libaugeas-dev augeas-tools
+    beaker_hypervisor: vagrant_libvirt
+    install_vagrant_dependencies: true
+    timeout_minutes: 90

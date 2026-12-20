@@ -40,5 +40,21 @@ describe 'cis_security_hardening class' do
         expect(shell('grep "[[:space:]]/dev/shm[[:space:]]" /etc/fstab').stdout).not_to match(%r{seclabel})
       end
     end
+
+    # Only a VM boots again, with the bootloader, mounts and kernel settings
+    # the rules have changed
+    describe 'after a reboot', if: ENV.fetch('BEAKER_HYPERVISOR', '').start_with?('vagrant') do
+      before(:all) { hosts.each(&:reboot) }
+
+      it 'is idempotent' do
+        apply_manifest(pp, catch_changes: true)
+      end
+
+      %w[nodev nosuid noexec].each do |opt|
+        it "mounts /dev/shm with #{opt}" do
+          expect(shell('findmnt -no OPTIONS /dev/shm').stdout).to match(%r{\b#{opt}\b})
+        end
+      end
+    end
   end
 end
