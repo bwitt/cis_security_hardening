@@ -1,0 +1,4 @@
+---
+# TODO: systemd fails to start sshd on Ubuntu 24.04, where ssh.socket starts
+# ssh.service on demand
+cis_security_hardening::rules::sshd_install::enforce: false
