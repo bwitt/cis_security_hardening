@@ -79,6 +79,9 @@ class cis_security_hardening::rules::rpcbind (
           })
         }
       }
+
+      # nfs-utils depends on rpcbind, so it has to go first
+      Package <| title == 'nfs-utils' |> -> Package['rpcbind']
     } else {
       ensure_resource('service', ['rpcbind.socket', 'rpcbind'], {
         ensure => 'stopped',
