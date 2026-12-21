@@ -36,6 +36,8 @@ class cis_security_hardening::rules::ufw_loopback (
       command => 'ufw deny in from ::1',
       path    => ['/bin', '/usr/bin', '/sbin', '/usr/sbin'],
       unless  => 'ufw status verbose | grep -E "^Anywhere \(v6\).*DENY IN.*::1"',
+      # ufw refuses IPv6 rules once disable_ipv6 has turned IPv6 off at boot
+      onlyif  => 'test -d /proc/sys/net/ipv6',
     }
   }
 }
