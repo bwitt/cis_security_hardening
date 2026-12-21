@@ -75,5 +75,10 @@ class cis_security_hardening::rules::tmp_filesystem (
       ensure => running,
       enable => $enable,
     })
+
+    # Start the unit only once systemd has read the file
+    if !empty($epp) {
+      Exec['systemd-daemon-reload'] -> Service['tmp.mount']
+    }
   }
 }
