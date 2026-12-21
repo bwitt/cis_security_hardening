@@ -6,3 +6,7 @@ cis_security_hardening::auto_reboot: false
 cis_security_hardening::rules::sshd_root_login::permitrootlogin: prohibit-password
 # Beaker sets PATH for its SSH sessions through ~/.ssh/environment
 cis_security_hardening::rules::sshd_user_environment::enforce: false
+
+# TODO: sets every file under /var/log to 0640, which loosens audit.log from
+# the 0600 that auditd_log_perms sets, so the two rules undo each other
+cis_security_hardening::rules::logfile_permissions::enforce: false

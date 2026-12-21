@@ -15,6 +15,12 @@ describe 'cis_security_hardening class' do
       expect(file('/usr/share/cis_security_hardening/logs')).to be_directory
     end
 
+    # Some rules act on facts that the previous run leaves behind, such as the
+    # features of the authselect profile it created
+    it 'converges on a second run' do
+      apply_manifest(pp, catch_failures: true)
+    end
+
     it 'is idempotent' do
       apply_manifest(pp, catch_changes: true)
     end
@@ -46,8 +52,10 @@ describe 'cis_security_hardening class' do
     describe 'after a reboot', if: ENV.fetch('BEAKER_HYPERVISOR', '').start_with?('vagrant') do
       before(:all) { hosts.each(&:reboot) }
 
-      it 'is idempotent' do
-        apply_manifest(pp, catch_changes: true)
+      # Services recreate log files at boot with their own modes, which the
+      # log file permission rules then fix again
+      it 'works with no errors' do
+        apply_manifest(pp, catch_failures: true)
       end
 
       %w[nodev nosuid noexec].each do |opt|

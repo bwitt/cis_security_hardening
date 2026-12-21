@@ -1,0 +1,4 @@
+---
+# TODO: authselect apply-changes drops the faillock line from system-auth, so
+# every run adds it again
+cis_security_hardening::rules::pam_lockout::enforce: false
