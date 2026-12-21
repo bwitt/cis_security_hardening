@@ -67,6 +67,18 @@ class cis_security_hardening::rules::nftables_install (
       ensure => $ensure,
     })
 
+    # dnf removes nftables along with firewalld when nftables was only
+    # installed as its dependency. Puppet already counts nftables as installed
+    # for this run, so it would not install it again.
+    if $facts['os']['family'].downcase() == 'redhat' and versioncmp($facts['os']['release']['major'], '8') >= 0 {
+      exec { 'keep nftables when removing firewalld':
+        command => 'dnf mark install nftables',
+        path    => ['/bin', '/usr/bin', '/sbin', '/usr/sbin'],
+        onlyif  => ['rpm -q firewalld', 'rpm -q nftables'],
+        before  => Package['firewalld'],
+      }
+    }
+
     unless $facts['os']['name'].downcase() == 'centos' and $facts['os']['release']['major'] > '7' {
       if !defined(Service['iptables']) {
         ensure_resource('service', 'iptables', {
