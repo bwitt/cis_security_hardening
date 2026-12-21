@@ -54,7 +54,8 @@ describe 'cis_security_hardening::rules::crond_service' do
                     )
                 end
 
-                is_expected.not_to contain_package('cronie')
+                pkg = os_facts[:os]['family'].casecmp('debian').zero? ? 'cron' : 'cronie'
+                is_expected.to contain_package(pkg).that_comes_before("Service[#{os_facts[:os]['family'].casecmp('redhat').zero? ? 'crond' : 'cron'}]")
 
               end
             else

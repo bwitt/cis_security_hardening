@@ -44,10 +44,20 @@ class cis_security_hardening::rules::crond_service (
         default  => 'crond',
       }
 
+      $pkg = $facts['os']['family'].downcase() ? {
+        'debian' => 'cron',
+        default  => 'cronie',
+      }
+
+      # Debian cloud images come without cron
+      stdlib::ensure_packages([$pkg])
+
       ensure_resource('service', $srv, {
         ensure => running,
         enable => true,
       })
+
+      Package[$pkg] -> Service[$srv]
     }
   }
 }
