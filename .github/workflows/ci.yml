@@ -23,7 +23,7 @@ permissions:
 jobs:
   puppet:
     name: Puppet
-    uses: voxpupuli/gha-puppet/.github/workflows/beaker.yml@473336de9a383ad7debedb4dcdd0cb1d4ac22b9c # v4
+    uses: bwitt/gha-puppet/.github/workflows/beaker.yml@bca66263cf3d518d6424426370eee9131bbe1715
     with:
       additional_packages: 'libaugeas-dev augeas-tools'
       beaker_hypervisor: 'vagrant_libvirt'
