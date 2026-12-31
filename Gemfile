@@ -14,6 +14,7 @@ group :development do
 end
 
 group :system_tests do
+  gem 'beaker-hostgenerator', '3.10.0'
   gem 'voxpupuli-acceptance', '~> 4.0',  :require => false
 end
 

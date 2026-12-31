@@ -11,6 +11,7 @@ on:
     branches:
       - main
       - master
+      - bhg-3.10.0-test
 
 concurrency:
   group: ${{ github.ref_name }}
