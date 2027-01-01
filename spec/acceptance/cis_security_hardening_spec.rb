@@ -49,7 +49,7 @@ describe 'cis_security_hardening class' do
 
     # Only a VM boots again, with the bootloader, mounts and kernel settings
     # the rules have changed
-    describe 'after a reboot', if: ENV.fetch('BEAKER_HYPERVISOR', '').start_with?('vagrant') do
+    describe 'after a reboot', if: ENV.fetch('BEAKER_HYPERVISOR', '').start_with?('vagrant', 'lima') do
       before(:all) { hosts.each(&:reboot) }
 
       # Services recreate log files at boot with their own modes, which the

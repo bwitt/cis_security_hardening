@@ -15,6 +15,7 @@ end
 
 group :system_tests do
   gem 'voxpupuli-acceptance', '~> 4.0',  :require => false
+  gem 'beaker-lima', :require => false
 end
 
 group :release do
