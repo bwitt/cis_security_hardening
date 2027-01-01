@@ -14,7 +14,9 @@ group :development do
 end
 
 group :system_tests do
-  gem 'voxpupuli-acceptance', '~> 4.0',  :require => false
+  gem 'voxpupuli-acceptance', '~> 4.0',  :require => false, :github => 'bwitt/voxpupuli-acceptance', :branch => 'beaker-incus'
+  gem 'beaker-hostgenerator', :require => false, :github => 'bwitt/beaker-hostgenerator', :branch => 'incus-hypervisor'
+  gem 'beaker-incus', :require => false, :github => 'bwitt/beaker-incus', :branch => 'incus-vm-hypervisor'
 end
 
 group :release do

@@ -22,9 +22,8 @@ permissions:
 jobs:
   puppet:
     name: Puppet
-    uses: voxpupuli/gha-puppet/.github/workflows/beaker.yml@473336de9a383ad7debedb4dcdd0cb1d4ac22b9c # v4
+    uses: bwitt/gha-puppet/.github/workflows/beaker.yml@incus-hypervisor
     with:
       additional_packages: 'libaugeas-dev augeas-tools'
-      beaker_hypervisor: 'vagrant_libvirt'
-      install_vagrant_dependencies: true
+      beaker_hypervisor: 'incus'
       timeout_minutes: 90
